@@ -11,6 +11,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    transition: background 0.5s ease;
+}
+
+body.break-mode {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
 }
 
 .container {
@@ -21,11 +26,16 @@ body {
     text-align: center;
 }
 
-h1 {
-    color: #333;
-    font-size: 2.5em;
-    margin-bottom: 30px;
-    font-weight: 300;
+.mode-indicator {
+    font-size: 1.5em;
+    font-weight: 500;
+    color: #667eea;
+    margin-bottom: 20px;
+    transition: color 0.5s ease;
+}
+
+body.break-mode .mode-indicator {
+    color: #11998e;
 }
 
 .timer {
@@ -35,12 +45,18 @@ h1 {
     margin: 40px 0;
     letter-spacing: 5px;
     font-variant-numeric: tabular-nums;
+    transition: color 0.5s ease;
+}
+
+body.break-mode .timer {
+    color: #11998e;
 }
 
 .controls {
     display: flex;
     gap: 15px;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .btn {
@@ -53,14 +69,40 @@ h1 {
     font-weight: 500;
 }
 
+.btn-mode {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+body.break-mode .btn-mode {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.btn-mode:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+body.break-mode .btn-mode:hover {
+    box-shadow: 0 5px 20px rgba(17, 153, 142, 0.4);
+}
+
 .btn-start {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
 }
 
+body.break-mode .btn-start {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
 .btn-start:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+body.break-mode .btn-start:hover {
+    box-shadow: 0 5px 20px rgba(17, 153, 142, 0.4);
 }
 
 .btn-pause {
