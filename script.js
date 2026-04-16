@@ -34,6 +34,13 @@ function updateModeUI() {
     }
 }
 
+function setButtonsDisabled(disabled) {
+    modeBtn.disabled = disabled;
+    startBtn.disabled = disabled;
+    pauseBtn.disabled = disabled;
+    resetBtn.disabled = disabled;
+}
+
 function toggleMode() {
     if (isRunning) {
         clearInterval(timerInterval);
@@ -63,7 +70,9 @@ function startTimer() {
         } else {
             clearInterval(timerInterval);
             isRunning = false;
+            setButtonsDisabled(true);
             alert('时间到');
+            setButtonsDisabled(false);
         }
     }, 1000);
 }
